@@ -1,0 +1,52 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+
+    <h1>Macro Tracker</h1>
+    <p>Track your daily meals and nutritional intake.</p>
+
+    <a href="/meals/add" class="btn btn-primary mb-4">
+        Add Meal
+    </a>
+
+    <h3>Your Meals</h3>
+
+    <% if (meals.length > 0) { %>
+
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Meal</th>
+                    <th>Category</th>
+                    <th>Calories</th>
+                    <th>Protein</th>
+                    <th>Carbs</th>
+                    <th>Fat</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <% meals.forEach(function(meal) { %>
+                    <tr>
+                        <td><%= meal.mealName %></td>
+                        <td><%= meal.category %></td>
+                        <td><%= meal.calories %></td>
+                        <td><%= meal.protein %>g</td>
+                        <td><%= meal.carbohydrates %>g</td>
+                        <td><%= meal.fat %>g</td>
+                        <td><%= new Date(meal.dateConsumed).toLocaleDateString() %></td>
+                    </tr>
+                <% }); %>
+            </tbody>
+        </table>
+
+    <% } else { %>
+
+        <p>No meals have been added yet.</p>
+
+    <% } %>
+
+</div>
+
+<%- include('../partials/footer') %>
