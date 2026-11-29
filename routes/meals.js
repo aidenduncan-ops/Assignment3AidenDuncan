@@ -2,6 +2,7 @@ var express = require('express');
 var router = express.Router();
 
 var Meal = require('../models/meal');
+var sanitizeHtml = require('sanitize-html');
 
 // Display dashboard
 router.get('/', async function(req, res) {
@@ -53,8 +54,11 @@ router.get('/', async function(req, res) {
 // Save a new meal
 router.post('/add', async function(req, res) {
     try {
-        var newMeal = new Meal({
-            mealName: req.body.mealName,
+                var newMeal = new Meal({
+                    mealName: sanitizeHtml(req.body.mealName, {
+            allowedTags: [],
+            allowedAttributes: {}
+}),
             category: req.body.category,
             calories: req.body.calories,
             protein: req.body.protein,
@@ -111,7 +115,10 @@ router.get('/:id/edit', async function(req, res) {
 router.post('/:id/edit', async function(req, res) {
     try {
         await Meal.findByIdAndUpdate(req.params.id, {
-            mealName: req.body.mealName,
+                mealName: sanitizeHtml(req.body.mealName, {
+        allowedTags: [],
+        allowedAttributes: {}
+}),
             category: req.body.category,
             calories: req.body.calories,
             protein: req.body.protein,
