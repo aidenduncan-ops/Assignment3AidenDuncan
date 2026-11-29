@@ -8,7 +8,57 @@
     <a href="/meals/add" class="btn btn-primary mb-4">
         Add Meal
     </a>
+<div class="row mt-4 mb-4">
 
+    <!-- Calories -->
+    <div class="col-md-3 mb-3">
+        <div class="card summary-card">
+            <div class="card-body">
+                <i class="fa-solid fa-fire summary-icon"></i>
+                <h6>Calories</h6>
+                <h3><%= totals.calories %></h3>
+                <p>kcal consumed today</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Protein -->
+    <div class="col-md-3 mb-3">
+        <div class="card summary-card">
+            <div class="card-body">
+                <i class="fa-solid fa-drumstick-bite summary-icon"></i>
+                <h6>Protein</h6>
+                <h3><%= totals.protein.toFixed(1) %>g</h3>
+                <p>consumed today</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Carbohydrates -->
+    <div class="col-md-3 mb-3">
+        <div class="card summary-card">
+            <div class="card-body">
+                <i class="fa-solid fa-bread-slice summary-icon"></i>
+                <h6>Carbohydrates</h6>
+                <h3><%= totals.carbohydrates.toFixed(1) %>g</h3>
+                <p>consumed today</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Fat -->
+    <div class="col-md-3 mb-3">
+        <div class="card summary-card">
+            <div class="card-body">
+                <i class="fa-solid fa-droplet summary-icon"></i>
+                <h6>Fat</h6>
+                <h3><%= totals.fat.toFixed(1) %>g</h3>
+                <p>consumed today</p>
+            </div>
+        </div>
+    </div>
+
+</div>
     <h3>Your Meals</h3>
 
     <% if (meals.length > 0) { %>
@@ -23,6 +73,7 @@
                     <th>Carbs</th>
                     <th>Fat</th>
                     <th>Date</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
@@ -36,6 +87,11 @@
                         <td><%= meal.carbohydrates %>g</td>
                         <td><%= meal.fat %>g</td>
                         <td><%= new Date(meal.dateConsumed).toLocaleDateString() %></td>
+                        <td>
+                            <a href="/meals/<%= meal._id %>/edit" class="btn btn-warning btn-sm">
+                                Edit
+                            </a>
+                        </td>
                     </tr>
                 <% }); %>
             </tbody>

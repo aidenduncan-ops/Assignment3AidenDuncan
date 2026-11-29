@@ -33,12 +33,13 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+
 // Register routes
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 app.use('/meals', mealsRouter);
 
-// Catch 404 errors
+// 404 handler
 app.use(function(req, res, next) {
     next(createError(404));
 });

@@ -1,0 +1,63 @@
+<%- include('../partials/header') %>
+
+<div class="container mt-5">
+
+    <h1>Edit Meal</h1>
+    <p>Update your meal information below.</p>
+
+    <form action="/meals/<%= meal._id %>/edit" method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">Meal Name</label>
+            <input type="text" name="mealName" class="form-control"
+                value="<%= meal.mealName %>" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Category</label>
+            <select name="category" class="form-control" required>
+                <option value="Breakfast" <%= meal.category === 'Breakfast' ? 'selected' : '' %>>Breakfast</option>
+                <option value="Lunch" <%= meal.category === 'Lunch' ? 'selected' : '' %>>Lunch</option>
+                <option value="Dinner" <%= meal.category === 'Dinner' ? 'selected' : '' %>>Dinner</option>
+                <option value="Snack" <%= meal.category === 'Snack' ? 'selected' : '' %>>Snack</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Calories</label>
+            <input type="number" name="calories" class="form-control"
+                value="<%= meal.calories %>" min="0" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Protein (g)</label>
+            <input type="number" name="protein" class="form-control"
+                value="<%= meal.protein %>" min="0" step="0.1" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Carbohydrates (g)</label>
+            <input type="number" name="carbohydrates" class="form-control"
+                value="<%= meal.carbohydrates %>" min="0" step="0.1" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Fat (g)</label>
+            <input type="number" name="fat" class="form-control"
+                value="<%= meal.fat %>" min="0" step="0.1" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Date Consumed</label>
+            <input type="date" name="dateConsumed" class="form-control"
+                value="<%= new Date(meal.dateConsumed).toISOString().split('T')[0] %>" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="/meals" class="btn btn-secondary">Cancel</a>
+
+    </form>
+
+</div>
+
+<%- include('../partials/footer') %>
