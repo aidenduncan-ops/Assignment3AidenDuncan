@@ -26,31 +26,30 @@
         <div class="mb-3">
             <label class="form-label">Calories</label>
             <input type="number" name="calories" class="form-control"
-                value="<%= meal.calories %>" min="0" required>
+                value="<%= meal.calories %>" max="1000" min="0" required>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Protein (g)</label>
             <input type="number" name="protein" class="form-control"
-                value="<%= meal.protein %>" min="0" step="0.1" required>
+                value="<%= meal.protein %>" max="1000" min="0" step="0.1" required>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Carbohydrates (g)</label>
             <input type="number" name="carbohydrates" class="form-control"
-                value="<%= meal.carbohydrates %>" min="0" step="0.1" required>
+                value="<%= meal.carbohydrates %>" max="1000" min="0" step="0.1" required>
         </div>
 
         <div class="mb-3">
             <label class="form-label">Fat (g)</label>
             <input type="number" name="fat" class="form-control"
-                value="<%= meal.fat %>" min="0" step="0.1" required>
+                value="<%= meal.fat %>" min="0" max="1000" step="0.1" required>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Date Consumed</label>
             <input type="date" name="dateConsumed" class="form-control"
-                value="<%= new Date(meal.dateConsumed).toISOString().split('T')[0] %>" required>
+    value="<%= meal.dateConsumed && !isNaN(meal.dateConsumed.getTime()) ? meal.dateConsumed.toISOString().split('T')[0] : '' %>" required>
         </div>
 
         <button type="submit" class="btn btn-primary">Save Changes</button>

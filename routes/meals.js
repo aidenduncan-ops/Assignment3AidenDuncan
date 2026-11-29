@@ -7,6 +7,10 @@ var Meal = require('../models/meal');
 router.get('/', async function(req, res) {
     try {
         var meals = await Meal.find();
+        meals.forEach(function(meal) {
+        console.log('Meal:', meal.mealName);
+        console.log('Date:', meal.dateConsumed);
+    });
 
         var today = new Date();
         today.setHours(0, 0, 0, 0);
@@ -46,6 +50,7 @@ router.get('/', async function(req, res) {
 });
 
 // Save a new meal
+// Save a new meal
 router.post('/add', async function(req, res) {
     try {
         var newMeal = new Meal({
@@ -55,7 +60,7 @@ router.post('/add', async function(req, res) {
             protein: req.body.protein,
             carbohydrates: req.body.carbohydrates,
             fat: req.body.fat,
-            dateConsumed: req.body.dateConsumed
+            dateConsumed: new Date(req.body.dateConsumed + 'T12:00:00')
         });
 
         await newMeal.save();
@@ -63,10 +68,15 @@ router.post('/add', async function(req, res) {
         res.redirect('/meals');
 
     } catch (err) {
-        console.log('Error saving meal:', err);
-        res.status(500).send('Error saving meal. Please try again.');
+        console.log('Error saving meal:', err.message);
+
+        res.render('meals/add', {
+            title: 'Add Meal',
+            error: err.message
+        });
     }
 });
+    
 
 // Display add meal form
 router.get('/add', function(req, res) {
@@ -107,7 +117,7 @@ router.post('/:id/edit', async function(req, res) {
             protein: req.body.protein,
             carbohydrates: req.body.carbohydrates,
             fat: req.body.fat,
-            dateConsumed: req.body.dateConsumed
+            dateConsumed: new Date(req.body.dateConsumed + 'T12:00:00')
         }, {
             runValidators: true
         });
@@ -115,8 +125,9 @@ router.post('/:id/edit', async function(req, res) {
         res.redirect('/meals');
 
     } catch (err) {
-        console.log('Error updating meal:', err);
-        res.status(500).send('Error updating meal');
+    console.log('Error updating meal:', err.message);
+
+    res.status(400).send(err.message);
     }
 });
 // Delete a meal

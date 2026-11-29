@@ -86,7 +86,11 @@
                         <td><%= meal.protein %>g</td>
                         <td><%= meal.carbohydrates %>g</td>
                         <td><%= meal.fat %>g</td>
-                        <td><%= new Date(meal.dateConsumed).toLocaleDateString() %></td>
+                        <td>
+                            <%= meal.dateConsumed
+                                ? meal.dateConsumed.toLocaleDateString()
+                                : 'Date unavailable' %>
+                        </td>
                         <td>
                             <a href="/meals/<%= meal._id %>/edit" class="btn btn-warning btn-sm">
                                 Edit
