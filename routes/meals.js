@@ -74,5 +74,62 @@ router.get('/add', function(req, res) {
         title: 'Add Meal'
     });
 });
+// Display edit meal form
+router.get('/:id/edit', async function(req, res) {
+    try {
+        var meal = await Meal.findById(req.params.id);
 
+        console.log('Meal ID:', req.params.id);
+        console.log('Meal found:', meal);
+
+        if (!meal) {
+            return res.status(404).send('Meal not found');
+        }
+
+        res.render('meals/edit', {
+            title: 'Edit Meal',
+            meal: meal
+        });
+
+    } catch (err) {
+        console.log('Error finding meal:', err);
+        res.status(500).send('Error loading meal');
+    }
+});
+
+// Update existing meal
+router.post('/:id/edit', async function(req, res) {
+    try {
+        await Meal.findByIdAndUpdate(req.params.id, {
+            mealName: req.body.mealName,
+            category: req.body.category,
+            calories: req.body.calories,
+            protein: req.body.protein,
+            carbohydrates: req.body.carbohydrates,
+            fat: req.body.fat,
+            dateConsumed: req.body.dateConsumed
+        }, {
+            runValidators: true
+        });
+
+        res.redirect('/meals');
+
+    } catch (err) {
+        console.log('Error updating meal:', err);
+        res.status(500).send('Error updating meal');
+    }
+});
+// Delete a meal
+router.post('/:id/delete', async function(req, res) {
+    console.log('DELETE ROUTE REACHED');
+    try {
+        await Meal.findByIdAndDelete(req.params.id);
+
+        res.redirect('/meals');
+
+    } catch (err) {
+        console.log('Error deleting meal:', err);
+        res.status(500).send('Error deleting meal');
+    }
+});
 module.exports = router;
